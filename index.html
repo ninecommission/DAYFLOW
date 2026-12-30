@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1224">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="description" content="나만의 하루와 기록을 관리하는 DAYFLOW">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <title>DAYFLOW · Your day, your flow.</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#today" aria-label="DAYFLOW 홈"><span class="brand-mark">D</span><span>DAYFLOW<span class="brand-period">.</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="주 메뉴">
+        <button class="nav-link active" data-page="today"><span class="nav-icon">◷</span><span>TODAY</span></button>
+        <button class="nav-link" data-page="calendar"><span class="nav-icon">▦</span><span>CALENDAR</span></button>
+        <button class="nav-link" data-page="settings"><span class="nav-icon">⚙</span><span>SETTINGS</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note"><span class="note-dot"></span><span>작은 하루가 모여<br>나만의 흐름이 됩니다.</span></div>
+        <span class="version">DAYFLOW · 1.0</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="mobile-header"><a class="brand" href="#today"><span class="brand-mark">D</span><span>DAYFLOW<span class="brand-period">.</span></span></a><button class="today-shortcut" id="todayShortcut">오늘로</button></header>
+
+      <section class="page active" id="page-today" aria-labelledby="todayHeading">
+        <div class="page-heading">
+          <p class="eyebrow">YOUR DAY, YOUR FLOW.</p>
+          <h1 id="todayHeading">오늘의 기록</h1>
+          <p class="page-date" id="todayDate"></p>
+        </div>
+
+        <div class="stats-grid">
+          <article class="panel stat-card">
+            <div class="card-topline"><span>COMPLETED TASKS</span><span class="status-dot"></span></div>
+            <div class="stat-main"><strong id="todayCount">0 / 0</strong><span>오늘의 할 일</span></div>
+            <div class="progress-track"><span id="todayProgressBar"></span></div>
+          </article>
+          <article class="panel stat-card">
+            <div class="card-topline"><span>DAILY PROGRESS</span><span class="sparkle">✦</span></div>
+            <div class="stat-main"><strong id="todayPercent">0%</strong><span>오늘의 달성률</span></div>
+            <p class="stat-caption" id="progressCaption">오늘의 흐름을 만들어 보세요.</p>
+          </article>
+        </div>
+
+        <section class="panel content-panel">
+          <div class="section-heading">
+            <div><p class="eyebrow">MAKE IT HAPPEN</p><h2>오늘의 할 일</h2></div>
+            <button class="button button-primary" id="addTaskButton">＋ 할 일 추가</button>
+          </div>
+          <div class="task-list" id="taskList"></div>
+          <div class="empty-state" id="taskEmpty" hidden><div class="empty-icon">✧</div><strong>아직 등록된 할 일이 없어요.</strong><span>오늘의 작은 목표를 하나 추가해 보세요.</span><button class="button button-secondary" id="emptyTaskAdd">첫 할 일 추가하기</button></div>
+        </section>
+
+        <section class="panel content-panel upcoming-panel">
+          <div class="section-heading">
+            <div><p class="eyebrow">DON'T FORGET</p><h2>다가오는 일정</h2></div>
+            <button class="text-button" id="addEventFromToday">＋ 일정 추가</button>
+          </div>
+          <div id="upcomingList" class="upcoming-list"></div>
+        </section>
+      </section>
+
+      <section class="page" id="page-calendar" aria-labelledby="calendarHeading">
+        <div class="page-heading">
+          <p class="eyebrow">YOUR TIME, YOUR STORY.</p>
+          <h1 id="calendarHeading">기록 돌아보기</h1>
+          <p class="page-description">하루하루 쌓아온 나의 기록</p>
+        </div>
+        <div class="calendar-layout">
+          <section class="panel calendar-panel">
+            <div class="calendar-toolbar">
+              <div><p class="eyebrow">MONTHLY VIEW</p><h2 id="monthTitle">2026년 12월</h2></div>
+              <div class="month-controls"><button class="icon-button" id="prevMonth" aria-label="이전 달">‹</button><button class="icon-button" id="nextMonth" aria-label="다음 달">›</button><button class="button button-secondary today-month" id="thisMonth">오늘</button></div>
+            </div>
+            <div class="calendar-weekdays"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+            <div class="calendar-grid" id="calendarGrid"></div>
+            <div class="calendar-legend"><span><i class="legend-dot task-dot"></i>할 일 기록</span><span><i class="legend-dot event-dot"></i>일정 / 기념일</span><span><i class="legend-dot selected-dot"></i>선택한 날짜</span></div>
+          </section>
+          <aside class="panel day-detail-panel">
+            <div class="detail-header"><div><p class="eyebrow">DAILY ARCHIVE</p><h2 id="selectedDateTitle">오늘의 기록</h2></div><button class="icon-button add-event-icon" id="addEventButton" aria-label="일정 추가">＋</button></div>
+            <div class="detail-content" id="dailyDetailList"></div>
+            <div class="detail-empty" id="dailyDetailEmpty" hidden><span>✧</span><strong>아직 기록이 없어요.</strong><p>이 날짜에 할 일이나 일정을 추가해 보세요.</p></div>
+            <button class="button button-secondary full-button" id="addEventDetail">＋ 기념일 / 일정 추가</button>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-settings" aria-labelledby="settingsHeading">
+        <div class="page-heading"><p class="eyebrow">MAKE IT YOURS.</p><h1 id="settingsHeading">설정</h1><p class="page-description">DAYFLOW를 나에게 맞게 관리하세요.</p></div>
+        <section class="panel settings-panel">
+          <div class="settings-group"><div><p class="eyebrow">PREFERENCES</p><h2>기본 설정</h2><p class="settings-help">달력과 앱 표시 방식을 설정합니다.</p></div>
+            <label class="setting-row"><span><strong>한 주의 시작</strong><small>달력의 첫 번째 요일을 선택합니다.</small></span><select id="weekStart"><option value="0">일요일</option><option value="1">월요일</option></select></label>
+          </div>
+          <div class="settings-group"><div><p class="eyebrow">YOUR DATA</p><h2>데이터 관리</h2><p class="settings-help">기록은 현재 브라우저에 저장됩니다.</p></div>
+            <div class="setting-actions"><button class="button button-secondary" id="exportData">↓ 데이터 백업하기</button><label class="button button-secondary file-button">↑ 백업 파일 불러오기<input type="file" id="importData" accept="application/json,.json"></label></div>
+            <p class="settings-help small-help">브라우저 데이터 삭제 또는 기기 변경 전에 백업 파일을 저장해 주세요.</p>
+          </div>
+          <div class="settings-group danger-zone"><div><p class="eyebrow">RESET</p><h2>데이터 초기화</h2><p class="settings-help">저장된 할 일, 완료 기록, 일정이 모두 삭제됩니다.</p></div><button class="button button-danger" id="resetData">모든 데이터 삭제</button></div>
+          <p class="settings-footnote">DAYFLOW 1.0 · 개인용 데일리 플래너</p>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" aria-label="모바일 메뉴"><button class="mobile-nav-link active" data-page="today"><span>◷</span><small>TODAY</small></button><button class="mobile-nav-link" data-page="calendar"><span>▦</span><small>CALENDAR</small></button><button class="mobile-nav-link" data-page="settings"><span>⚙</span><small>SETTINGS</small></button></nav>
+
+  <div class="modal-backdrop" id="taskModal" hidden><form class="modal" id="taskForm"><div class="modal-head"><div><p class="eyebrow">YOUR DAILY FLOW</p><h2 id="taskModalTitle">할 일 추가</h2></div><button type="button" class="icon-button" data-close="taskModal" aria-label="닫기">×</button></div><label class="field-label" for="taskName">할 일 이름</label><input class="field-input" id="taskName" maxlength="60" placeholder="예: 영어 공부 20분" required><label class="field-label">반복 요일</label><div class="weekday-picker" id="weekdayPicker"><label><input type="checkbox" value="0" checked><span>일</span></label><label><input type="checkbox" value="1" checked><span>월</span></label><label><input type="checkbox" value="2" checked><span>화</span></label><label><input type="checkbox" value="3" checked><span>수</span></label><label><input type="checkbox" value="4" checked><span>목</span></label><label><input type="checkbox" value="5" checked><span>금</span></label><label><input type="checkbox" value="6" checked><span>토</span></label></div><p class="form-hint">선택한 요일에 오늘의 할 일로 표시됩니다. 매일 할 일은 모든 요일을 선택하세요.</p><button class="button button-primary full-button" type="submit">저장하기</button></form></div>
+
+  <div class="modal-backdrop" id="eventModal" hidden><form class="modal" id="eventForm"><div class="modal-head"><div><p class="eyebrow">PLAN YOUR DAYS</p><h2 id="eventModalTitle">새 일정 추가</h2></div><button type="button" class="icon-button" data-close="eventModal" aria-label="닫기">×</button></div>
+    <label class="field-label" for="eventName">일정 이름</label><input class="field-input" id="eventName" maxlength="60" placeholder="예: 친구 생일" required>
+    <div class="form-two"><div><label class="field-label" for="eventDate">날짜</label><input class="field-input" id="eventDate" type="date" required></div><div><label class="field-label" for="eventTime">시간 <span class="optional">(선택)</span></label><input class="field-input" id="eventTime" type="time"></div></div>
+    <label class="field-label" for="eventType">일정 종류</label><select class="field-input" id="eventType"><option value="birthday">🎂 생일</option><option value="anniversary">♥ 기념일</option><option value="appointment">✦ 약속</option><option value="trip">✈ 여행</option><option value="outing">⌖ 외출</option><option value="other">＋ 기타</option></select>
+    <label class="field-label" for="eventRepeat">반복 설정</label><select class="field-input" id="eventRepeat"><option value="none">반복 없음</option><option value="yearly">매년 반복</option><option value="monthly">매월 반복</option></select>
+    <label class="field-label" for="eventMemo">메모 <span class="optional">(선택)</span></label><textarea class="field-input" id="eventMemo" rows="3" maxlength="300" placeholder="추가로 기억할 내용을 적어주세요."></textarea>
+    <button class="button button-primary full-button" type="submit">일정 저장하기</button>
+  </form></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
